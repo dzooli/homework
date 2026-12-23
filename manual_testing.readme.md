@@ -1,0 +1,82 @@
+# Manual testing of the "Add to Shopping List" feature
+
+## Overview
+
+The test cases below are defined to test the webshop of our company using manual testing methodologies. Four test cases are defined using human-readable feature files including scenario background (prerequisites) to enable further automation.
+
+## Feature files
+
+The feature files are located in the `features` directory. Feature files are written in Gherkin syntax and are used to define the test cases.
+
+The feature files:
+- [shopping-list.feature](features/shopping-list.feature)
+
+### Scenario background (pre-conditions)
+
+- Before each test case execution one needs to open a **Chrome/Chromium** web browser and an InPrivate window and navigate to the webshop (URL: https://aldi.us/).
+- After the browser is opened and the webshop is loaded the first thing to do is to answer the delivery option question. Select the first available option and confirm the selection by clicking the **"Confirm"** button.
+- Start with a clean state (no products in the shopping list).
+
+#### Test Cases
+
+1. **Add a single product w/o login**
+
+    Steps:
+    - Search for `"bananas"` in the search bar and wait for the results to load.
+    - Click **"Add"** on the first item in the **"Results for ..."** section.
+    - Click on the **"Shopping cart"** icon on the header.
+
+    Expected Result(s):
+    - The shopping list panel is opened.
+    - The item is visible in the shopping list panel.
+    - No other items are in the shopping list.
+
+2. **Add a single product when logged in**
+
+    Additional Pre-conditions:
+    - Login with a registered test user.
+    
+    Steps:
+    - Search for `"bananas"` in the search bar and wait for the results to load.
+    - Click **"Add"** on the first item in the **"Results for ..."** section.
+    - Click on the **"Shopping cart"** icon on the header.
+    
+    Expected Result(s):
+    - The shopping list panel is opened.
+    - The item is visible in the shopping list panel.
+    - No other items are in the shopping list.
+    
+3. **Add multiple products when logged in**
+
+    Additional Pre-conditions:
+    - Login with a registered test user.
+    
+    Steps:
+    - Search for `"butter"` in the search bar and wait for the results to load.
+    - Click **"Add"** on the first item in the **"Results for ..."** section.
+    - Click **"Add"** on the second item in the **"Results for ..."** section.
+    - Click on the **"Shopping cart"** icon on the header.
+    
+    Expected Result(s):
+    - The shopping list panel is opened.
+    - The items are visible in the shopping list panel.
+    - No other items are in the shopping list.
+
+4. **Add a product during a simulated network failure (DevTools Offline)**
+
+    Steps:
+    - Search for `"bananas"` in the search bar and wait for the results to load.
+    - Open **Chrome/Chromium DevTools** (`F12` or `Ctrl+Shift+I` / `Cmd+Option+I`).
+    - Navigate to the **Network** tab.
+    - Click the throttling dropdown (labeled **"No throttling"** by default) and select **"Offline"**.
+    - Click **"Add"** on the first item in the **"Results for ..."** section.
+
+    Expected Result(s):
+    - An error message is displayed on the page with the exact text: `"Couldn't update your cart due to a technical issue. Please try again."`.
+    - The shopping list panel is opened.
+    - The text `"Loading your cart"` is visible on the panel.
+
+
+  
+
+
