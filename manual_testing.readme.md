@@ -11,20 +11,34 @@ The feature files are located in the `features` directory. Feature files are wri
 The feature files:
 - [shopping-list.feature](features/shopping-list.feature)
 
+### Tags
+
+Tags are used in the feature file to categorize and filter scenarios for execution:
+
+- `@shopping_cart` – Feature-level tag grouping shopping cart / shopping list tests.
+- `@TESTPROJECT-1234` – Associated issue/ticket reference.
+- `@nologin` – Scenario runs without user authentication.
+- `@authenticated` – Scenario requires logging in with a registered test user.
+- `@singleitem` – Scenario adds a single product.
+- `@multiitem` – Scenario adds multiple products.
+- `@positive` – Happy-path / positive test case.
+- `@edge` – Edge / negative test case.
+- `@network` – Scenario simulates network conditions (e.g., offline mode).
+
 ### Scenario background (pre-conditions)
 
 - Before each test case execution one needs to open a **Chrome/Chromium** web browser and an InPrivate window and navigate to the webshop (URL: https://aldi.us/).
-- After the browser is opened and the webshop is loaded the first thing to do is to answer the delivery option question. Select the first available option and confirm the selection by clicking the **"Confirm"** button.
+- After the browser is opened and the webshop is loaded the first thing to do is to answer the delivery option question. Select the **"Delivery"** option and confirm the selection by clicking the **"Confirm"** button.
 - Start with a clean state (no products in the shopping list).
 
 #### Test Cases
 
-1. **Add a single product w/o login**
+1. **Add a single product without login**
 
     Steps:
     - Search for `"bananas"` in the search bar and wait for the results to load.
     - Click **"Add"** on the first item in the **"Results for ..."** section.
-    - Click on the **"Shopping cart"** icon on the header.
+    - Click on the **"Shopping cart"** icon in the navigation bar.
 
     Expected Result(s):
     - The shopping list panel is opened.
@@ -35,28 +49,28 @@ The feature files:
 
     Additional Pre-conditions:
     - Login with a registered test user.
-    
+
     Steps:
     - Search for `"bananas"` in the search bar and wait for the results to load.
     - Click **"Add"** on the first item in the **"Results for ..."** section.
-    - Click on the **"Shopping cart"** icon on the header.
-    
+    - Click on the **"Shopping cart"** icon in the navigation bar.
+
     Expected Result(s):
     - The shopping list panel is opened.
     - The item is visible in the shopping list panel.
     - No other items are in the shopping list.
-    
+
 3. **Add multiple products when logged in**
 
     Additional Pre-conditions:
     - Login with a registered test user.
-    
+
     Steps:
     - Search for `"butter"` in the search bar and wait for the results to load.
     - Click **"Add"** on the first item in the **"Results for ..."** section.
     - Click **"Add"** on the second item in the **"Results for ..."** section.
-    - Click on the **"Shopping cart"** icon on the header.
-    
+    - Click on the **"Shopping cart"** icon in the navigation bar.
+
     Expected Result(s):
     - The shopping list panel is opened.
     - The items are visible in the shopping list panel.
@@ -75,8 +89,3 @@ The feature files:
     - An error message is displayed on the page with the exact text: `"Couldn't update your cart due to a technical issue. Please try again."`.
     - The shopping list panel is opened.
     - The text `"Loading your cart"` is visible on the panel.
-
-
-  
-
-
