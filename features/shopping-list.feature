@@ -12,6 +12,7 @@ Feature: Add to Shopping List
     And I click "Confirm"
     And I start with an empty shopping list
 
+  @TC-001
   @nologin
   @singleitem
   @positive
@@ -23,6 +24,7 @@ Feature: Add to Shopping List
     Then the shopping list panel is opened
     And the shopping list panel contains "1" item
 
+  @TC-002
   @authenticated
   @singleitem
   @positive
@@ -35,6 +37,7 @@ Feature: Add to Shopping List
     Then the shopping list panel is opened
     And the shopping list panel contains "1" item
 
+  @TC-003
   @authenticated
   @multiitem
   @positive
@@ -48,6 +51,7 @@ Feature: Add to Shopping List
     Then the shopping list panel is opened
     And the shopping list panel contains "2" items
 
+  @TC-004
   @nologin
   @singleitem
   @network
@@ -59,6 +63,7 @@ Feature: Add to Shopping List
     And I navigate to the "Network" tab
     And I select "Offline" from the throttling dropdown
     And I click "Add" on item "1" in the "Results for" section
+    And I click on the "Shopping cart" icon in the navigation bar
     Then the text "Couldn't update your cart due to a technical issue. Please try again." is visible
     And the shopping list panel is opened
     And the text "Loading your cart" is visible
