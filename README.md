@@ -1,0 +1,31 @@
+# Homework Project
+
+This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, and a sample Angular login frontend application.
+
+## Related Documents
+
+- [Manual Testing Guidance](manual_testing.readme.md) — Manual test plan, tag conventions, scenario pre-conditions, and test cases (`TC-001`–`TC-004`) for the "Add to Shopping List" feature.
+- [Shopping List Feature File](features/shopping-list.feature) — Gherkin feature specification matching the manual test cases.
+- [Bug Report Template / Example](bug_report.md) — Structured bug report (`BUG-001 - No cart refresh after connection healing`) documenting environment, description, expected behavior, and steps to reproduce.
+- [Sample Frontend Application](frontend/README.md) — Minimalistic Angular 22 welcome and modal login app using Angular Material, Tailwind CSS v4, and Font Awesome.
+
+## Repository Structure
+
+| Path | Description |
+| :--- | :--- |
+| [`features/`](features/) | Gherkin `.feature` files defining BDD scenarios (contains [`shopping-list.feature`](features/shopping-list.feature)). |
+| [`frontend/`](frontend/) | Sample Angular login web application (see [`frontend/README.md`](frontend/README.md)). |
+| [`manual_testing.readme.md`](manual_testing.readme.md) | Manual testing guidance for the "Add to Shopping List" feature. |
+| [`bug_report.md`](bug_report.md) | Bug report template/example (`BUG-001`). |
+| [`.gitignore`](.gitignore) | Repository-wide Git ignore rules for Node.js, Angular, IDEs/editors, and OS files. |
+| [`README.md`](README.md) | Root repository overview (this file). |
+
+## Running the Sample Frontend App
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Navigate to `http://localhost:4200/`. For full details on features, validation rules, architecture, and scripts, see the [frontend README](frontend/README.md).
