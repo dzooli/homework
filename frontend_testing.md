@@ -1,6 +1,6 @@
 # Frontend Testing Setup And Execution
 
-To execute frontend UI tests, we need to use Playwright with Typescript as a modern testing framework. The tests are running against a sample Angular application in `frontend` directory.
+To execute frontend UI tests, we need to use Playwright with TypeScript as a modern testing framework. The tests are running against a sample Angular application in `frontend` directory.
 
 ## Setup
 
@@ -8,7 +8,7 @@ Test cases should be placed in `tests` directory. You need to execute the follow
 
 ### Frontend setup
 
-> NOTE: To avoid compatibility issues **at least Node.js version 24.15.0** is required. Using _nvm_ (Node.js Version Manager) is a good choiche to setup the necessary version.
+> NOTE: To avoid compatibility issues **at least Node.js version 24.15.0** is required. Using _nvm_ (Node.js Version Manager) is a good choice to set up the necessary version.
 
 To install the necessary packages for the frontend, run the following command in the project root.
 
@@ -18,12 +18,23 @@ npm --prefix frontend ci
 
 ### Playwright setup
 
+#### Initial
+
 Once, to initialise the Playwright framework, in the root directory of the project execute:
 
 ```bash
 npm init playwright@latest
 
-# Then select Typescript, install browsers and create Github actions options.
+# Then select TypeScript, install browsers and create GitHub Actions options.
+```
+
+#### Setting up existing clone
+
+One needs to install the packages and the Playwright-specific browsers to execute the test cases in order. Use the following commands when the site is already under development and no initialisation is needed:
+
+```bash
+npm ci
+npx playwright install chromium
 ```
 
 ### Test execution configuration
@@ -34,10 +45,10 @@ See [playwright.config.ts](playwright.config.ts)
 
 - Tests are in the `tests` directory.
 - Use fixtures.
-- Use Page Objects Models (POM). Place them into `pages` directory under `tests`.
+- Use Page Object Models (POM). Place them into `pages` directory under `tests`.
 - Use Component Object Models where applicable. Place them into `components` directory under `tests`.
 - Use smart locators.
-- For simplicity, test only with Chrome|Chromium.
+- For simplicity, test only with Chrome/Chromium.
 
 #### Existing test suite
 
@@ -55,10 +66,13 @@ See [playwright.config.ts](playwright.config.ts)
 
 ## Test execution
 
-Playwright starts the frontend server upon startup by itself, so you only need to run the follwing command to run end-2-end test suite:
+Playwright starts the frontend server upon startup by itself, so you only need to run the following command to run end-to-end test suite:
 
 ```bash
-npx playwright test
+npx playwright test 
+
+# Optionally:
+npm run test-e2e
 ```
 
 ## Reporting
