@@ -35,9 +35,23 @@ See [playwright.config.ts](playwright.config.ts)
 - Tests are in the `tests` directory.
 - Use fixtures.
 - Use Page Objects Models (POM). Place them into `pages` directory under `tests`.
-- Use Component Object Models where applicable. Place them into `components` directory under `tests`
+- Use Component Object Models where applicable. Place them into `components` directory under `tests`.
 - Use smart locators.
 - For simplicity, test only with Chrome|Chromium.
+
+#### Existing test suite
+
+**Test suite files:**
+- [tests/fixtures.ts](tests/fixtures.ts) – Custom Playwright fixtures for page objects (`welcomePage`, `loginPage`, `mainPage`).
+- [tests/pages/base.page.ts](tests/pages/base.page.ts) – Base page object with shared navigation (`goHome`).
+- [tests/pages/welcome.page.ts](tests/pages/welcome.page.ts) – Welcome page object.
+- [tests/pages/login.page.ts](tests/pages/login.page.ts) – Login page object (form locators and `login` action).
+- [tests/pages/main.page.ts](tests/pages/main.page.ts) – Main (post-login) page object.
+- [tests/login.spec.ts](tests/login.spec.ts) – End-to-end login test suite.
+
+**Test cases ([tests/login.spec.ts](tests/login.spec.ts)):**
+1. **`successful login`** – Logs in with a valid user and random 8-digit password; verifies `"Login successful!"` is visible.
+2. **`invalid login`** – Logs in with a valid user and invalid random password; verifies the `"Login failed"` alert is visible.
 
 ## Test execution
 

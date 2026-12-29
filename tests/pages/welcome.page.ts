@@ -8,11 +8,11 @@ export class WelcomePage extends BasePage {
         super(page);
     }
 
-    get loginButton() {
-        return this.page.getByRole("button", { name: /^.*[L|l]og [I|i]n.*/ }).first();
+    get loginButton(): Locator {
+        return this.page.getByRole("button", { name: /log in/i }).first();
     }
 
-    get welcomeText() {
+    get welcomeText(): Locator {
         return this.page.getByRole("heading", { level: 1, name: "Welcome" });
     }
 
