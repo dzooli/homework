@@ -19,6 +19,7 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 | [`bug_report.md`](bug_report.md) | Bug report template/example (`BUG-001`). |
 | [`.gitignore`](.gitignore) | Repository-wide Git ignore rules for Node.js, Angular, IDEs/editors, and OS files. |
 | [`README.md`](README.md) | Root repository overview (this file). |
+| [`frontend_testing.md`](frontend_testing.md) | Setup and execution of frontend testing |
 
 ## Running the Sample Frontend App
 
