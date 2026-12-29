@@ -1,0 +1,32 @@
+{
+  "name": "homework",
+  "version": "1.0.0",
+  "description": "This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, and a sample Angular login frontend application.",
+  "main": "index.js",
+  "scripts": {
+    "test-e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dzooli/homework.git"
+  },
+  "keywords": [
+    "testing",
+    "QA",
+    "playwright",
+    "end-to-end",
+    "api"
+  ],
+  "author": "Zoltan Fabian <fake_email@example.com>",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dzooli/homework/issues"
+  },
+  "homepage": "https://github.com/dzooli/homework#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10"
+  }
+}
