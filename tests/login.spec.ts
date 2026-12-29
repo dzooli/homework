@@ -13,21 +13,21 @@ function generatePassword(valid: boolean): string {
   return Array.from({ length: 8 }, () => String.fromCharCode(Math.floor(Math.random() * 26) + 97)).join(""); // use letters
 }
 
-test.describe("Login", () => {
+test.describe("Login", { tag: "@login" }, () => {
 
   test.beforeEach(async ({ welcomePage }) => {
     await welcomePage.goHome();
     await welcomePage.expectLoaded();
   });
 
-  test("successful login", async ({ welcomePage, loginPage, mainPage }) => {
+  test("successful login @positive", async ({ welcomePage, loginPage, mainPage }) => {
     await welcomePage.loginButton.click();
     await loginPage.expectLoaded();
     await loginPage.login(testData.validTestUser, generatePassword(true));
     await expect(mainPage.successMessage).toBeVisible();
   });
 
-  test("invalid login", async ({ welcomePage, loginPage }) => {
+  test("invalid login @negative", async ({ welcomePage, loginPage }) => {
     await welcomePage.loginButton.click();
     await loginPage.expectLoaded();
     await loginPage.login(testData.validTestUser, generatePassword(false));
