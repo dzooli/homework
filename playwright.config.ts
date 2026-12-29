@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Read environment variables from file.
@@ -16,32 +16,32 @@ export default defineConfig({
     timeout: 10_000
   },
   globalTimeout: process.env.CI ? 30 * 60 * 1000 : undefined,
-  testDir: './tests',
+  testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [
-    ['html'],
-    ['list'],
-    ['junit', { outputFile: 'results.xml' }]
+    ["html"],
+    ["list"],
+    ["junit", { outputFile: "results.xml" }]
   ],
   use: {
-    baseURL: 'http://localhost:4200',
-    trace: 'on-first-retry',
-    screenshot: 'on',
+    baseURL: "http://localhost:4200",
+    trace: "on-first-retry",
+    screenshot: "on",
   },
 
   webServer: {
-    command: 'npm --prefix frontend run start',
-    url: 'http://localhost:4200',
+    command: "npm --prefix frontend run start",
+    url: "http://localhost:4200",
     reuseExistingServer: !process.env.CI,
   },
 
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
 
     /*

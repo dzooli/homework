@@ -1,7 +1,7 @@
-import { test as base } from '@playwright/test';
-import { WelcomePage } from './pages/welcome.page';
-import { LoginPage } from './pages/login.page';
-import { MainPage } from './pages/main.page';
+import { test as base } from "@playwright/test";
+import { WelcomePage } from "./pages/welcome.page";
+import { LoginPage } from "./pages/login.page";
+import { MainPage } from "./pages/main.page";
 
 
 export interface PageFixtures {
@@ -22,4 +22,4 @@ export const test = base.extend<PageFixtures>({
     },
 });
 
-export { expect } from '@playwright/test';
+export { expect } from "@playwright/test";

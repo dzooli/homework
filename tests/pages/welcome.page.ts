@@ -1,5 +1,5 @@
-import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from './base.page';
+import { Locator, Page, expect } from "@playwright/test";
+import { BasePage } from "./base.page";
 
 
 export class WelcomePage extends BasePage {

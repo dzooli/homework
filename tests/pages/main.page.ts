@@ -1,5 +1,5 @@
-import { BasePage } from './base.page';
-import { Page, expect, Locator } from '@playwright/test';
+import { BasePage } from "./base.page";
+import { Page, Locator } from "@playwright/test";
 
 export class MainPage extends BasePage {
 
@@ -8,7 +8,7 @@ export class MainPage extends BasePage {
     }
 
     get successMessage(): Locator {
-        return this.page.getByRole('heading', { name: 'Login successful!' });
+        return this.page.getByRole("heading", { name: "Login successful!" });
     }
 
 }
