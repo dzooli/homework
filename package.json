@@ -4,7 +4,8 @@
   "description": "This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, and a sample Angular login frontend application.",
   "main": "index.js",
   "scripts": {
-    "test-e2e": "playwright test"
+    "test-e2e": "playwright test",
+    "test-api": "playwright test --project=api"
   },
   "repository": {
     "type": "git",
