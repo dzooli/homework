@@ -39,7 +39,7 @@ npx playwright install chromium
 
 ### Test execution configuration
 
-See [playwright.config.ts](playwright.config.ts)
+See [playwright.config.ts](../../playwright.config.ts)
 
 ### Test case development
 
@@ -53,14 +53,14 @@ See [playwright.config.ts](playwright.config.ts)
 #### Existing test suite
 
 **Test suite files:**
-- [tests/fixtures.ts](tests/fixtures.ts) – Custom Playwright fixtures for page objects (`welcomePage`, `loginPage`, `mainPage`).
-- [tests/pages/base.page.ts](tests/pages/base.page.ts) – Base page object with shared navigation (`goHome`).
-- [tests/pages/welcome.page.ts](tests/pages/welcome.page.ts) – Welcome page object.
-- [tests/pages/login.page.ts](tests/pages/login.page.ts) – Login page object (form locators and `login` action).
-- [tests/pages/main.page.ts](tests/pages/main.page.ts) – Main (post-login) page object.
-- [tests/login.spec.ts](tests/login.spec.ts) – End-to-end login test suite.
+- [fixtures.ts](fixtures.ts) – Custom Playwright fixtures for page objects (`welcomePage`, `loginPage`, `mainPage`).
+- [pages/base.page.ts](pages/base.page.ts) – Base page object with shared navigation (`goHome`).
+- [pages/welcome.page.ts](pages/welcome.page.ts) – Welcome page object.
+- [pages/login.page.ts](pages/login.page.ts) – Login page object (form locators and `login` action).
+- [pages/main.page.ts](pages/main.page.ts) – Main (post-login) page object.
+- [login.spec.ts](login.spec.ts) – End-to-end login test suite.
 
-**Test cases ([tests/login.spec.ts](tests/login.spec.ts)):**
+**Test cases ([login.spec.ts](login.spec.ts)):**
 1. **`successful login`** – Logs in with a valid user and random 8-digit password; verifies `"Login successful!"` is visible.
 2. **`invalid login`** – Logs in with a valid user and invalid random password; verifies the `"Login failed"` alert is visible.
 
@@ -79,5 +79,5 @@ npm run test-e2e
 
 Playwright is configured to generate JUnit XML, HTML and simple text reports. The relevant files are:
 
-- JUnit XML: [results.xml](results.xml)
-- HTML: [playwright-report/index.html](playwright-report/index.html)
+- JUnit XML: [results.xml](../../results.xml)
+- HTML: [playwright-report/index.html](../../playwright-report/index.html)
