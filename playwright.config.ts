@@ -47,7 +47,13 @@ export default defineConfig({
       name: "api",
       testDir: "tests/api",
       use: {
-        ...devices["Desktop Chrome"]
+        baseURL: "http://localhost:3000/",
+        ...devices["Desktop Chrome"],
+      },
+      webServer: {
+        command: "npm --prefix backend run start",
+        url: "http://localhost:3000",
+        reuseExistingServer: !process.env.CI,
       }
     }
   ],

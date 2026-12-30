@@ -1,6 +1,6 @@
 # Homework Project
 
-This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, and a sample Angular login frontend application.
+This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, a sample Angular login frontend application, and a sample Task Management REST API backend.
 
 ## Related Documents
 
@@ -8,6 +8,8 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 - [Shopping List Feature File](features/shopping-list.feature) — Gherkin feature specification matching the manual test cases.
 - [Bug Report Template / Example](bug_report.md) — Structured bug report (`BUG-001 - No cart refresh after connection healing`) documenting environment, description, expected behavior, and steps to reproduce.
 - [Sample Frontend Application](frontend/README.md) — Minimalistic Angular 22 welcome and modal login app using Angular Material, Tailwind CSS v4, and Font Awesome.
+- [Sample Backend API](backend/README.md) — Lightweight TypeScript Task Management REST API built with Hono using RESTful HTTP status codes.
+- [Backend OpenAPI Specification](backend/openapi.yaml) — OpenAPI 3.1.0 YAML contract for the Task Management API endpoints and schemas.
 
 ## Repository Structure
 
@@ -15,6 +17,7 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 | :--- | :--- |
 | [`features/`](features/) | Gherkin `.feature` files defining BDD scenarios (contains [`shopping-list.feature`](features/shopping-list.feature)). |
 | [`frontend/`](frontend/) | Sample Angular login web application (see [`frontend/README.md`](frontend/README.md)). |
+| [`backend/`](backend/) | Lightweight TypeScript Task Management REST API built with Hono (see [`backend/README.md`](backend/README.md) and [`backend/openapi.yaml`](backend/openapi.yaml)). |
 | [`manual_testing.readme.md`](manual_testing.readme.md) | Manual testing guidance for the "Add to Shopping List" feature. |
 | [`bug_report.md`](bug_report.md) | Bug report template/example (`BUG-001`). |
 | [`.gitignore`](.gitignore) | Repository-wide Git ignore rules for Node.js, Angular, IDEs/editors, and OS files. |
@@ -30,3 +33,13 @@ npm start
 ```
 
 Navigate to `http://localhost:4200/`. For full details on features, validation rules, architecture, and scripts, see the [frontend README](frontend/README.md).
+
+## Running the Sample Backend API
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+The API server listens on `http://localhost:3000/`. For full details on the data model, RESTful status codes, request/response examples, and scripts, see the [backend README](backend/README.md).
