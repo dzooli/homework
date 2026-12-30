@@ -1,5 +1,7 @@
 # BUG-001 - No cart refresh after connection healing
 
+[← Back to Project README](README.md)
+
 ## Environment
 
 - **Instance:** PROD-US
@@ -23,7 +25,7 @@ Needs to be discussed but from the UX point of view one needs to see the added i
 
 ## Steps to reproduce
 
-1. Open a **Chrome/Chromium** web browser in an InPrivate window and navigate to https://aldi.us/.
+1. Open a **Chrome/Chromium** web browser in an InPrivate window and navigate to [Aldi US Site](https://aldi.us/).
 2. Answer the delivery option question by selecting the **"Delivery"** option and clicking the **"Confirm"** button.
 3. Ensure you start with a clean state (no products on the shopping cart panel).
 4. Search for `"bananas"` in the search bar and wait for the results to load.

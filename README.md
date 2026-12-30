@@ -18,18 +18,21 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 
 ## Repository Structure
 
-| Path                                                   | Description                                                                                                                                                        |
-| :----------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`features/`](features/)                               | Gherkin `.feature` files defining BDD scenarios (contains [`shopping-list.feature`](features/shopping-list.feature)).                                              |
-| [`frontend/`](frontend/)                               | Sample Angular login web application (see [`frontend/README.md`](frontend/README.md)).                                                                             |
-| [`backend/`](backend/)                                 | Lightweight TypeScript Task Management REST API built with Hono (see [`backend/README.md`](backend/README.md) and [`backend/openapi.yaml`](backend/openapi.yaml)). |
-| [`manual_testing.readme.md`](manual_testing.readme.md) | Manual testing guidance for the "Add to Shopping List" feature.                                                                                                    |
-| [`bug_report.md`](bug_report.md)                       | Bug report template/example (`BUG-001`).                                                                                                                           |
-| [`.gitignore`](.gitignore)                             | Repository-wide Git ignore rules for Node.js, Angular, IDEs/editors, and OS files.                                                                                 |
-| [`README.md`](README.md)                               | Root repository overview (this file).                                                                                                                              |
-| [`tests/e2e/README.md`](tests/e2e/README.md)           | Setup and execution of frontend testing                                                                                                                            |
+| Path                                                                   | Description                                                                                                                                                        |
+| :--------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`features/`](features/)                                               | Gherkin `.feature` files defining BDD scenarios (contains [`shopping-list.feature`](features/shopping-list.feature)).                                              |
+| [`frontend/`](frontend/)                                               | Sample Angular login web application (see [`frontend/README.md`](frontend/README.md)).                                                                             |
+| [`backend/`](backend/)                                                 | Lightweight TypeScript Task Management REST API built with Hono (see [`backend/README.md`](backend/README.md) and [`backend/openapi.yaml`](backend/openapi.yaml)). |
+| [`manual_testing.readme.md`](manual_testing.readme.md)                 | Manual testing guidance for the "Add to Shopping List" feature.                                                                                                    |
+| [`bug_report.md`](bug_report.md)                                       | Bug report template/example (`BUG-001`).                                                                                                                           |
+| [`.gitignore`](.gitignore)                                             | Repository-wide Git ignore rules for Node.js, Angular, IDEs/editors, and OS files.                                                                                 |
+| [`README.md`](README.md)                                               | Root repository overview (this file).                                                                                                                              |
+| [`tests/e2e/`](tests/e2e/)                                             | Playwright end-to-end login test suite, fixtures, and page objects (see [`tests/e2e/README.md`](tests/e2e/README.md)).                                             |
+| [`playwright.config.ts`](playwright.config.ts)                         | Playwright configuration for E2E and API test projects and web servers.                                                                                            |
+| [`package.json`](package.json)                                         | Root Playwright dependencies and test scripts (`test-e2e`, `test-api`).                                                                                            |
+| [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) | GitHub Actions CI workflow for running Playwright tests and uploading reports.                                                                                     |
 
-## Running the Sample Frontend App
+## Running the Sample Frontend Application
 
 ```bash
 cd frontend

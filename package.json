@@ -1,10 +1,9 @@
 {
   "name": "homework",
   "version": "1.0.0",
-  "description": "This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, and a sample Angular login frontend application.",
-  "main": "index.js",
+  "description": "This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, a sample Angular login frontend application, and a sample Task Management REST API backend.",
   "scripts": {
-    "test-e2e": "playwright test",
+    "test-e2e": "playwright test --project=e2e-chromium",
     "test-api": "playwright test --project=api"
   },
   "repository": {
