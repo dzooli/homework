@@ -70,7 +70,9 @@ See [playwright.config.ts](../../playwright.config.ts)
 
 ## Test execution
 
-Playwright starts the frontend server upon startup by itself, so you only need to run the following command to run end-to-end test suite:
+### Run end-to-end test suite
+
+Playwright starts the frontend server upon startup by itself, so you only need to run the following command in the project root to run end-to-end test suite:
 
 ```bash
 npx playwright test --project=e2e-chromium

@@ -4,7 +4,8 @@
   "description": "This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, a sample Angular login frontend application, and a sample Task Management REST API backend.",
   "scripts": {
     "test-e2e": "playwright test --project=e2e-chromium",
-    "test-api": "playwright test --project=api"
+    "test-api": "playwright test --project=api",
+    "test": "playwright test"
   },
   "repository": {
     "type": "git",
