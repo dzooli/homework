@@ -1,23 +1,20 @@
-import { Locator, Page, expect } from "@playwright/test";
+import { type Locator, expect } from "@playwright/test";
 import { BasePage } from "./base.page";
 
-
 export class WelcomePage extends BasePage {
+  private readonly welcomeText: Locator = this.page.getByRole("heading", {
+    level: 1,
+    name: "Welcome",
+  });
+  private readonly loginButton: Locator = this.page
+    .getByRole("main")
+    .getByRole("button", { name: /log in/i });
 
-    constructor(page: Page) {
-        super(page);
-    }
+  async expectLoaded(): Promise<void> {
+    await expect(this.welcomeText).toBeVisible();
+  }
 
-    get loginButton(): Locator {
-        return this.page.getByRole("button", { name: /log in/i }).first();
-    }
-
-    get welcomeText(): Locator {
-        return this.page.getByRole("heading", { level: 1, name: "Welcome" });
-    }
-
-    async expectLoaded(): Promise<void> {
-        await expect(this.welcomeText).toBeAttached();
-    }
-
+  async openLogin(): Promise<void> {
+    await this.loginButton.click();
+  }
 }
