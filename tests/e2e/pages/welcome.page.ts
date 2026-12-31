@@ -1,4 +1,5 @@
 import { type Locator, expect } from "@playwright/test";
+import { type Locator, expect } from "@playwright/test";
 import { BasePage } from "./base.page";
 
 export class WelcomePage extends BasePage {
@@ -6,9 +7,7 @@ export class WelcomePage extends BasePage {
         level: 1,
         name: "Welcome",
     });
-    private readonly loginButton: Locator = this.page
-        .getByRole("main")
-        .getByRole("button", { name: /log in/i });
+    private readonly loginButton: Locator = this.page.getByRole("main").getByRole("button", { name: /log in/i });
 
     async expectLoaded(): Promise<void> {
         await expect(this.welcomeText).toBeVisible();
