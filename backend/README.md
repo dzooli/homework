@@ -37,7 +37,7 @@ The server listens on `http://localhost:3000/` by default. Override the port wit
 | `npm run build` | Compile TypeScript into `dist/` via `tsc`. |
 | `npm run typecheck` | Type-check without emitting build artifacts via `tsc --noEmit`. |
 
-Automated test files are intentionally omitted; writing the Playwright API test suite against these endpoints is part of the homework assignment.
+The Playwright API test suite is documented in [`../tests/api/README.md`](../tests/api/README.md).
 
 ## Task Data Model
 

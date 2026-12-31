@@ -15,6 +15,7 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 - Task 3
   - [Sample Backend API](backend/README.md) — Lightweight TypeScript Task Management REST API built with Hono using RESTful HTTP status codes.
     - [Backend OpenAPI Specification](backend/openapi.yaml) — OpenAPI 3.1.0 YAML contract for the Task Management API endpoints and schemas.
+    - [API Test Suite Documentation](tests/api/README.md) — Playwright API test setup, execution, and expected endpoint responses.
 
 ## Repository Structure
 
@@ -28,6 +29,7 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 | [`.gitignore`](.gitignore)                                             | Repository-wide Git ignore rules for Node.js, Angular, IDEs/editors, and OS files.                                                                                 |
 | [`README.md`](README.md)                                               | Root repository overview (this file).                                                                                                                              |
 | [`tests/e2e/`](tests/e2e/)                                             | Playwright end-to-end login test suite, fixtures, and page objects (see [`tests/e2e/README.md`](tests/e2e/README.md)).                                             |
+| [`tests/api/`](tests/api/)                                             | Playwright API test suite and documentation (see [`tests/api/README.md`](tests/api/README.md)).                                                                    |
 | [`playwright.config.ts`](playwright.config.ts)                         | Playwright configuration for E2E and API test projects and web servers.                                                                                            |
 | [`package.json`](package.json)                                         | Root Playwright dependencies and test scripts (`test-e2e`, `test-api`).                                                                                            |
 | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) | GitHub Actions CI workflow for running Playwright tests and uploading reports.                                                                                     |
