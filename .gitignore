@@ -197,3 +197,6 @@ Thumbs.db
 /playwright/.cache/
 /playwright/.auth/
 results.xml
+
+# Vscode
+.vscode/*

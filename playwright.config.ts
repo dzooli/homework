@@ -27,22 +27,36 @@ export default defineConfig({
     ["junit", { outputFile: "results.xml" }]
   ],
   use: {
-    baseURL: "http://localhost:4200",
     trace: "on-first-retry",
     screenshot: "on",
   },
 
-  webServer: {
-    command: "npm --prefix frontend run start",
-    url: "http://localhost:4200",
-    reuseExistingServer: !process.env.CI,
-  },
-
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "e2e-chromium",
+      testDir: "tests/e2e",
+      use: {
+        baseURL: "http://localhost:4200",
+        ...devices["Desktop Chrome"]
+      },
+      webServer: {
+        command: "npm --prefix frontend run start",
+        url: "http://localhost:4200",
+        reuseExistingServer: !process.env.CI,
+      }
     },
+    {
+      name: "api",
+      testDir: "tests/api",
+      use: {
+        baseURL: "http://localhost:3000/",
+      },
+      webServer: {
+        command: "npm --prefix backend run start",
+        url: "http://localhost:3000",
+        reuseExistingServer: !process.env.CI,
+      }
+    }
   ],
 
 });

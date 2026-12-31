@@ -1,5 +1,7 @@
 # Manual testing of the "Add to Shopping List" feature
 
+[← Back to Project README](README.md)
+
 ## Overview
 
 The test cases below are defined to test the webshop of our company using manual testing methodologies. Four test cases are defined using human-readable feature files including scenario background (prerequisites) to enable further automation.
@@ -9,6 +11,7 @@ The test cases below are defined to test the webshop of our company using manual
 The feature files are located in the `features` directory. Feature files are written in Gherkin syntax and are used to define the test cases.
 
 The feature files:
+
 - [shopping-list.feature](features/shopping-list.feature)
 
 ### Tags
@@ -28,7 +31,7 @@ Tags are used in the feature file to categorize and filter scenarios for executi
 
 ### Scenario background (pre-conditions)
 
-- Before each test case execution one needs to open a **Chrome/Chromium** web browser and an InPrivate window and navigate to the webshop (URL: https://aldi.us/).
+- Before each test case execution one needs to open a **Chrome/Chromium** web browser and an InPrivate window and navigate to the webshop [URL](https://aldi.us/).
 - After the browser is opened and the webshop is loaded the first thing to do is to answer the delivery option question. Select the **"Delivery"** option and confirm the selection by clicking the **"Confirm"** button.
 - Start with a clean state (no products in the shopping list).
 

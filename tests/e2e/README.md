@@ -1,10 +1,12 @@
 # Frontend Testing Setup And Execution
 
+[← Back to Project README](../../README.md)
+
 To execute frontend UI tests, we need to use Playwright with TypeScript as a modern testing framework. The tests are running against a sample Angular application in `frontend` directory.
 
 ## Setup
 
-Test cases should be placed in `tests` directory. You need to execute the following steps before running the tests.
+Test cases should be placed in the `tests/e2e` directory. You need to execute the following steps before running the tests.
 
 ### Frontend setup
 
@@ -39,37 +41,41 @@ npx playwright install chromium
 
 ### Test execution configuration
 
-See [playwright.config.ts](playwright.config.ts)
+See [playwright.config.ts](../../playwright.config.ts)
 
 ### Test case development
 
-- Tests are in the `tests` directory.
+- Tests are in the `tests/e2e` directory.
 - Use fixtures.
-- Use Page Object Models (POM). Place them into `pages` directory under `tests`.
-- Use Component Object Models where applicable. Place them into `components` directory under `tests`.
+- Use Page Object Models (POM). Place them into the `pages` directory under `tests/e2e`.
+- Use Component Object Models where applicable. Place them into the `components` directory under `tests/e2e`.
 - Use smart locators.
 - For simplicity, test only with Chrome/Chromium.
 
 #### Existing test suite
 
 **Test suite files:**
-- [tests/fixtures.ts](tests/fixtures.ts) – Custom Playwright fixtures for page objects (`welcomePage`, `loginPage`, `mainPage`).
-- [tests/pages/base.page.ts](tests/pages/base.page.ts) – Base page object with shared navigation (`goHome`).
-- [tests/pages/welcome.page.ts](tests/pages/welcome.page.ts) – Welcome page object.
-- [tests/pages/login.page.ts](tests/pages/login.page.ts) – Login page object (form locators and `login` action).
-- [tests/pages/main.page.ts](tests/pages/main.page.ts) – Main (post-login) page object.
-- [tests/login.spec.ts](tests/login.spec.ts) – End-to-end login test suite.
 
-**Test cases ([tests/login.spec.ts](tests/login.spec.ts)):**
+- [fixtures.ts](fixtures.ts) – Custom Playwright fixtures for page objects (`welcomePage`, `loginPage`, `mainPage`).
+- [pages/base.page.ts](pages/base.page.ts) – Base page object with shared navigation (`goHome`).
+- [pages/welcome.page.ts](pages/welcome.page.ts) – Welcome page object.
+- [pages/login.page.ts](pages/login.page.ts) – Login page object (form locators and `login` action).
+- [pages/main.page.ts](pages/main.page.ts) – Main (post-login) page object.
+- [login.spec.ts](login.spec.ts) – End-to-end login test suite.
+
+**Test cases ([login.spec.ts](login.spec.ts)):**
+
 1. **`successful login`** – Logs in with a valid user and random 8-digit password; verifies `"Login successful!"` is visible.
 2. **`invalid login`** – Logs in with a valid user and invalid random password; verifies the `"Login failed"` alert is visible.
 
 ## Test execution
 
-Playwright starts the frontend server upon startup by itself, so you only need to run the following command to run end-to-end test suite:
+### Run end-to-end test suite
+
+Playwright starts the frontend server upon startup by itself, so you only need to run the following command in the project root to run end-to-end test suite:
 
 ```bash
-npx playwright test 
+npx playwright test --project=e2e-chromium
 
 # Optionally:
 npm run test-e2e
@@ -79,5 +85,5 @@ npm run test-e2e
 
 Playwright is configured to generate JUnit XML, HTML and simple text reports. The relevant files are:
 
-- JUnit XML: [results.xml](results.xml)
-- HTML: [playwright-report/index.html](playwright-report/index.html)
+- JUnit XML: [results.xml](../../results.xml)
+- HTML: [playwright-report/index.html](../../playwright-report/index.html)
