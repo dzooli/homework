@@ -1,5 +1,4 @@
-import { type Locator, expect } from "@playwright/test";
-import { type Locator, expect } from "@playwright/test";
+import { Locator, expect } from "@playwright/test";
 import { BasePage } from "./base.page";
 
 export class WelcomePage extends BasePage {
