@@ -1,4 +1,4 @@
-import { Locator, Page, expect } from "@playwright/test";
+import { type Locator, expect } from "@playwright/test";
 import { BasePage } from "./base.page";
 
 export class WelcomePage extends BasePage {
@@ -6,15 +6,15 @@ export class WelcomePage extends BasePage {
     level: 1,
     name: "Welcome",
   });
-  readonly loginButton: Locator = this.page
-    .getByRole("button", { name: /log in/i })
-    .first();
-
-  constructor(page: Page) {
-    super(page);
-  }
+  private readonly loginButton: Locator = this.page
+    .getByRole("main")
+    .getByRole("button", { name: /log in/i });
 
   async expectLoaded(): Promise<void> {
-    await expect(this.welcomeText).toBeAttached();
+    await expect(this.welcomeText).toBeVisible();
+  }
+
+  async openLogin(): Promise<void> {
+    await this.loginButton.click();
   }
 }

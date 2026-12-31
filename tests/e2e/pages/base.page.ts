@@ -1,13 +1,11 @@
-import { Page } from "@playwright/test";
-
+import type { Page } from "@playwright/test";
 
 export class BasePage {
-    protected readonly path: string = "/";
+  protected readonly path: string = "/";
 
-    constructor(protected readonly page: Page) {
-    }
+  constructor(protected readonly page: Page) {}
 
-    async goHome() {
-        await this.page.goto(this.path);
-    }
+  async open(): Promise<void> {
+    await this.page.goto(this.path);
+  }
 }
