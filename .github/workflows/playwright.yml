@@ -47,8 +47,10 @@ jobs:
         if: ${{ inputs.test_project != 'api' }}
         run: npx playwright install --with-deps chromium
       - name: Install Frontend dependencies
+        if: ${{ inputs.test_project != 'api' }}
         run: npm ci --prefix=frontend
       - name: Install Backend dependencies
+        if: ${{ inputs.test_project != 'e2e-chromium' }}
         run: npm ci --prefix=backend
       - name: Run Playwright tests
         run: |
