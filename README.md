@@ -1,6 +1,6 @@
 # Homework Project
 
-This repository contains manual QA documentation, Gherkin BDD scenarios, a bug report example/template, a sample Angular login frontend application, and a sample Task Management REST API backend.
+This repository contains manual QA documentation, am example Gherkin BDD scenario, a bug report example/template, a sample Angular login frontend application, a sample Task Management REST API backend and the relevant test suites as defined in the project requirements.
 
 ## Related Documents
 
