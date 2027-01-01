@@ -16,6 +16,8 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
   - [Sample Backend API](backend/README.md) — Lightweight TypeScript Task Management REST API built with Hono using RESTful HTTP status codes.
     - [Backend OpenAPI Specification](backend/openapi.yaml) — OpenAPI 3.1.0 YAML contract for the Task Management API endpoints and schemas.
     - [API Test Suite Documentation](tests/api/README.md) — Playwright API test setup, execution, and expected endpoint responses.
+- Bonus Task 3
+  - [CI Solutions](ci.readme.md) — Overview of Continuous Integration concepts, common CI tools, workflow triggers, and an example GitHub Actions Playwright workflow.
 
 ## Repository Structure
 
@@ -33,6 +35,7 @@ This repository contains manual QA documentation, Gherkin BDD scenarios, a bug r
 | [`playwright.config.ts`](playwright.config.ts)                         | Playwright configuration for E2E and API test projects and web servers.                                                                                            |
 | [`package.json`](package.json)                                         | Root Playwright dependencies and test scripts (`test-e2e`, `test-api`).                                                                                            |
 | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) | GitHub Actions CI workflow for running Playwright tests and uploading reports.                                                                                     |
+| [`ci.readme.md`](ci.readme.md)                                         | Overview of Continuous Integration concepts, common CI tools, and workflow triggers.                                                                               |
 
 ## Running the Sample Frontend Application
 
