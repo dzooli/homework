@@ -4,26 +4,70 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+  workflow_dispatch:
+    inputs:
+      test_project:
+        description: Playwright project to run
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - e2e-chromium
+          - api
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      TEST_PROJECT: ${{ inputs.test_project }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
-      - name: Install dependencies
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            backend/package-lock.json
+      - name: Install Project dependencies
         run: npm ci
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+      - name: Install Playwright Browsers for E2E testing
+        if: ${{ inputs.test_project != 'api' }}
+        run: npx playwright install --with-deps chromium
+      - name: Install Frontend dependencies
+        if: ${{ inputs.test_project != 'api' }}
+        run: npm ci --prefix=frontend
+      - name: Install Backend dependencies
+        if: ${{ inputs.test_project != 'e2e-chromium' }}
+        run: npm ci --prefix=backend
       - name: Run Playwright tests
-        run: npx playwright test
+        run: |
+          if [ "${TEST_PROJECT}" = "e2e-chromium" ]; then
+            npm run test-e2e
+          elif [ "${TEST_PROJECT}" = "api" ]; then
+            npm run test-api
+          else
+            npm test
+          fi
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
           path: |
             playwright-report/
+            test-results/
             results.xml
+          if-no-files-found: warn
           retention-days: 5
