@@ -200,3 +200,7 @@ results.xml
 
 # Vscode
 .vscode/*
+
+
+# Maven
+target/

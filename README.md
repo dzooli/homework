@@ -18,6 +18,8 @@ This repository contains manual QA documentation, am example Gherkin BDD scenari
     - [API Test Suite Documentation](tests/api/README.md) — Playwright API test setup, execution, and expected endpoint responses.
 - Bonus Task 1
   - [Docker Integration](docker.readme.md) — Build a Playwright Docker image and run the end-to-end test suite with host-mounted reports.
+- Bonus Task 2
+  - [Selenium + JUnit 5 E2E Test Suite](tests/selenium/README.md) — Maven-based Selenium 4 and JUnit 5 login test suite with Chromium and JUnit XML/HTML reporting.
 - Bonus Task 3
   - [CI Solutions](ci.readme.md) — Overview of Continuous Integration concepts, common CI tools, workflow triggers, and an example GitHub Actions Playwright workflow.
 
@@ -34,6 +36,7 @@ This repository contains manual QA documentation, am example Gherkin BDD scenari
 | [`README.md`](README.md)                                               | Root repository overview (this file).                                                                                                                              |
 | [`tests/e2e/`](tests/e2e/)                                             | Playwright end-to-end login test suite, fixtures, and page objects (see [`tests/e2e/README.md`](tests/e2e/README.md)).                                             |
 | [`tests/api/`](tests/api/)                                             | Playwright API test suite and documentation (see [`tests/api/README.md`](tests/api/README.md)).                                                                    |
+| [`tests/selenium/`](tests/selenium/)                                   | Maven, JUnit 5, and Selenium 4 end-to-end login test suite (see [`tests/selenium/README.md`](tests/selenium/README.md)).                                          |
 | [`playwright.config.ts`](playwright.config.ts)                         | Playwright configuration for E2E and API test projects and web servers.                                                                                            |
 | [`package.json`](package.json)                                         | Root Playwright dependencies and test scripts (`test-e2e`, `test-api`).                                                                                            |
 | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) | GitHub Actions CI workflow for running Playwright tests and uploading reports.                                                                                     |
